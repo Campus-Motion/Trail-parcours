@@ -1,0 +1,7 @@
+[Unit]
+Description=Campus Motion Garmin FIT Importer
+
+[Service]
+Type=oneshot
+ExecStart=/usr/local/sbin/campusmotion-import
+TimeoutStartSec=120

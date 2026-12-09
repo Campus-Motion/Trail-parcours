@@ -1,0 +1,11 @@
+[Unit]
+Description=Automatically synchronize Campus Motion FIT files to Mac
+
+[Timer]
+OnBootSec=45s
+OnUnitInactiveSec=30s
+AccuracySec=1s
+Unit=campusmotion-sync.service
+
+[Install]
+WantedBy=timers.target

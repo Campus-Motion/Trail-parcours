@@ -1,0 +1,10 @@
+[Unit]
+Description=Campus Motion FIT transfer to Mac
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=pi
+ExecStart=/bin/bash /home/pi/campusmotion/sync_to_mac.sh
+TimeoutStartSec=60

@@ -1,0 +1,26 @@
+#!/bin/bash
+set -euo pipefail
+DEVICE="/dev/disk/by-label/GARMIN"
+MOUNT_DIR="/mnt/campusmotion-garmin"
+# Exit quietly when Garmin is disconnected
+if [ ! -e "$DEVICE" ]; then
+    exit 0
+fi
+# Find an existing mount point
+MOUNT_POINT="$(findmnt -rn -S "$(readlink -f "$DEVICE")" -o TARGET | head -n 1 || true)"
+MOUNTED_HERE=0
+# Otherwise mount the Garmin read-only
+if [ -z "$MOUNT_POINT" ]; then
+    mount -t vfat -o ro "$DEVICE" "$MOUNT_DIR"
+    MOUNT_POINT="$MOUNT_DIR"
+    MOUNTED_HERE=1
+fi
+cleanup() {
+    if [ "$MOUNTED_HERE" -eq 1 ]; then
+        umount "$MOUNT_DIR"
+    fi
+}
+trap cleanup EXIT
+# Run our existing Python importer
+runuser -u pi -- /usr/bin/python3 \
+    /home/pi/campusmotion/import_fit.py "$MOUNT_POINT"
